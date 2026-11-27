@@ -44,7 +44,7 @@ The app will open at `http://localhost:3000`.
 ## Project structure
 
 ```text
-Daily-Vault/
+DailyVault/
 ├── public/
 │   └── index.html
 ├── src/
