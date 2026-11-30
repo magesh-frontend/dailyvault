@@ -59,6 +59,9 @@ DailyVault/
 ├── package.json
 └── README.md
 ```
+## 🌐 Live Demo
+
+👉 [https://dailyvault-khaki.vercel.app/](https://dailyvault-khaki.vercel.app/)
 
 ## Note
 
