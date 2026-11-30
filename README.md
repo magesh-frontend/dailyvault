@@ -5,7 +5,7 @@ A beginner-friendly expense tracker built with React.
 ## Features
 
 - Add an expense with a name, amount and category
-- View all expenses
+- View all added expenses
 - Delete an expense
 - Filter expenses by category
 - View the total amount spent
@@ -16,14 +16,16 @@ A beginner-friendly expense tracker built with React.
 - React
 - JavaScript
 - CSS
+- HTML
 - Browser localStorage
 
 ## Run locally
 
 1. Install Node.js.
-2. Download or clone this repository.
-3. Open the project folder in a terminal.
-4. Run:
+2. Clone or download this repository.
+3. Open the project folder in VS Code.
+4. Open the terminal.
+5. Run:
 
 ```bash
 npm install
@@ -34,12 +36,12 @@ The app will open at `http://localhost:3000`.
 
 ## What I practised
 
-- React function components
-- `useState` for managing form and expense data
-- `useEffect` for saving data to localStorage
-- Props for passing data and functions between components
-- Array methods: `map`, `filter` and `reduce`
-- Form handling and basic input validation
+- Creating React function components
+- Using `useState` to manage expense data
+- Using `useEffect` to save data in localStorage
+- Passing data between components using props
+- Using array methods like `map`, `filter` and `reduce`
+- Handling forms and basic input validation
 
 ## Project structure
 
@@ -59,10 +61,11 @@ DailyVault/
 ├── package.json
 └── README.md
 ```
+
 ## 🌐 Live Demo
 
-👉 [https://dailyvault-khaki.vercel.app/](https://dailyvault-khaki.vercel.app/)
+👉 https://dailyvault-khaki.vercel.app/
 
 ## Note
 
-This is a learning project. Expense data is stored only in the current browser's localStorage; it is not synced to an online account or database.
+This is a learning project created while practising React. Expense data is stored in the current browser's localStorage and is not connected to any online database.
