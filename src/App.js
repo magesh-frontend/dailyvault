@@ -4,20 +4,36 @@ import ExpenseList from "./components/ExpenseList";
 import "./App.css";
 
 function App() {
-  // Load saved expenses when the app first opens.
+  // Load expenses safely from localStorage.
   const [expenses, setExpenses] = useState(() => {
-    const savedExpenses = localStorage.getItem("DailyVault");
-    return savedExpenses ? JSON.parse(savedExpenses) : [];
+    try {
+      const savedExpenses = localStorage.getItem("DailyVault");
+
+      if (!savedExpenses) {
+        return [];
+      }
+
+      const parsedExpenses = JSON.parse(savedExpenses);
+
+      return Array.isArray(parsedExpenses) ? parsedExpenses : [];
+    } catch (error) {
+      console.error("Unable to load saved expenses:", error);
+      return [];
+    }
   });
 
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  // Save expenses whenever the list changes.
+  // Save expenses safely to localStorage.
   useEffect(() => {
-    localStorage.setItem(
-      "DailyVault",
-      JSON.stringify(expenses)
-    );
+    try {
+      localStorage.setItem(
+        "DailyVault",
+        JSON.stringify(expenses)
+      );
+    } catch (error) {
+      console.error("Unable to save expenses:", error);
+    }
   }, [expenses]);
 
   function addExpense(newExpense) {
@@ -26,40 +42,46 @@ function App() {
       id: Date.now()
     };
 
-    setExpenses([...expenses, expenseWithId]);
+    setExpenses((previousExpenses) => [
+      ...previousExpenses,
+      expenseWithId
+    ]);
   }
 
   function deleteExpense(id) {
-    const updatedExpenses = expenses.filter(function (expense) {
-      return expense.id !== id;
-    });
-
-    setExpenses(updatedExpenses);
+    setExpenses((previousExpenses) =>
+      previousExpenses.filter((expense) => expense.id !== id)
+    );
   }
 
-  const totalAmount = expenses.reduce(function (total, expense) {
+  const totalAmount = expenses.reduce((total, expense) => {
     return total + expense.amount;
   }, 0);
 
   const visibleExpenses =
     selectedCategory === "All"
       ? expenses
-      : expenses.filter(function (expense) {
-          return expense.category === selectedCategory;
-        });
+      : expenses.filter(
+          (expense) => expense.category === selectedCategory
+        );
 
   return (
     <main className="container">
       <header className="page-header">
         <p className="eyebrow">DAILY MONEY TRACKER</p>
         <h1>DailyVault</h1>
-        <p className="subtitle">Keep a simple record of your expenses.</p>
+        <p className="subtitle">
+          Keep a simple record of your expenses.
+        </p>
       </header>
 
       <section className="summary-card" aria-live="polite">
         <p>Total expenses</p>
         <h2>₹{totalAmount.toFixed(2)}</h2>
-        <span>{expenses.length} {expenses.length === 1 ? "entry" : "entries"}</span>
+        <span>
+          {expenses.length}{" "}
+          {expenses.length === 1 ? "entry" : "entries"}
+        </span>
       </section>
 
       <section className="panel">
@@ -70,13 +92,14 @@ function App() {
       <section className="panel">
         <div className="list-heading">
           <h2 className="section-title">Expense history</h2>
+
           <label className="filter-label">
             Category
             <select
               value={selectedCategory}
-              onChange={function (event) {
-                setSelectedCategory(event.target.value);
-              }}
+              onChange={(event) =>
+                setSelectedCategory(event.target.value)
+              }
             >
               <option value="All">All</option>
               <option value="Food">Food</option>

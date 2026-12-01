@@ -1,9 +1,19 @@
 import { useState } from "react";
 
+function getTodayDate() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
 function ExpenseForm({ onAddExpense }) {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("Food");
+  const [date, setDate] = useState(getTodayDate());
   const [error, setError] = useState("");
 
   function handleSubmit(event) {
@@ -11,20 +21,27 @@ function ExpenseForm({ onAddExpense }) {
 
     const numericAmount = Number(amount);
 
-    if (title.trim() === "" || amount === "" || numericAmount <= 0) {
-      setError("Enter an expense name and an amount greater than zero.");
+    if (
+      title.trim() === "" ||
+      amount === "" ||
+      numericAmount <= 0 ||
+      !date
+    ) {
+      setError("Please enter valid expense details.");
       return;
     }
 
     onAddExpense({
       title: title.trim(),
       amount: numericAmount,
-      category: category
+      category,
+      date
     });
 
     setTitle("");
     setAmount("");
     setCategory("Food");
+    setDate(getTodayDate());
     setError("");
   }
 
@@ -35,9 +52,7 @@ function ExpenseForm({ onAddExpense }) {
         <input
           type="text"
           value={title}
-          onChange={function (event) {
-            setTitle(event.target.value);
-          }}
+          onChange={(event) => setTitle(event.target.value)}
           placeholder="Example: Lunch"
         />
       </label>
@@ -49,9 +64,7 @@ function ExpenseForm({ onAddExpense }) {
           min="0.01"
           step="0.01"
           value={amount}
-          onChange={function (event) {
-            setAmount(event.target.value);
-          }}
+          onChange={(event) => setAmount(event.target.value)}
           placeholder="Example: 150"
         />
       </label>
@@ -60,9 +73,7 @@ function ExpenseForm({ onAddExpense }) {
         Category
         <select
           value={category}
-          onChange={function (event) {
-            setCategory(event.target.value);
-          }}
+          onChange={(event) => setCategory(event.target.value)}
         >
           <option value="Food">Food</option>
           <option value="Travel">Travel</option>
@@ -70,6 +81,16 @@ function ExpenseForm({ onAddExpense }) {
           <option value="Bills">Bills</option>
           <option value="Other">Other</option>
         </select>
+      </label>
+
+      <label>
+        Expense Date
+        <input
+          type="date"
+          value={date}
+          onChange={(event) => setDate(event.target.value)}
+          required
+        />
       </label>
 
       {error && <p className="error-message">{error}</p>}
